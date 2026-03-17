@@ -16,7 +16,7 @@ export class ProductList implements OnInit {
   private productService = inject(ProductService);
   private router = inject(Router);
 
-  products: Product[] = [];
+  products$ = this.productService.products$;
   isLoading = true;
   searchControl = new FormControl('');
 
@@ -30,7 +30,6 @@ export class ProductList implements OnInit {
       this.isLoading = true;
       if (query && query.trim() !== '') {
         this.productService.searchProducts(query).subscribe(res => {
-          this.products = res.products;
           this.isLoading = false;
         });
       } else {
@@ -41,9 +40,7 @@ export class ProductList implements OnInit {
 
   loadProducts(): void {
     this.isLoading = true;
-    this.productService.getProducts().subscribe(res => {
-      console.log('PRODUCT MENTAH', res)
-      this.products = res.products;
+    this.productService.getProducts().subscribe(() => {
       this.isLoading = false;
     });
   }
@@ -57,9 +54,7 @@ export class ProductList implements OnInit {
   }
 
   onDeleteProduct(id: number): void {
-    this.productService.deleteProduct(id).subscribe(() => {
-      this.products = this.products.filter(p => p.id !== id);
-    });
+    this.productService.deleteProduct(id).subscribe();
   }
 
   onAddProduct(): void {

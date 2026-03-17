@@ -1,8 +1,9 @@
-<div class="card shadow-sm border-0" *ngIf="currentUser$ | async as user">
-  <div class="card-body p-5 text-center">
-    <h1 class="display-5 fw-bold text-primary mb-3">Welcome, {{ user.firstName }} {{ user.lastName }}!</h1>
-    <p class="lead text-muted">Exploration of Angular 20 features, Bootstrap 5 UI, and DummyJSON API integration.</p>
-    <hr class="my-4">
-    <p>Use the navigation menu to browse products, manage inventory, and test components.</p>
+@if (currentUser$ | async; as user) {
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-5 text-center">
+      <h1 class="display-5 fw-bold text-primary mb-3">Welcome, {{ user.firstName }} {{ user.lastName }}!</h1>
+      <hr class="my-4">
+      <p>Use the navigation menu to browse products, and manage inventory.</p>
+    </div>
   </div>
-</div>
+}

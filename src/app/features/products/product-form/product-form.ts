@@ -81,7 +81,11 @@ export class ProductForm implements OnInit {
     request.subscribe({
       next: () => {
         this.isSaving = false;
-        this.router.navigate(['/products']);
+        this.router.navigate(['/products'], {
+          state: {
+            newData: formData
+          }
+        });
       },
       error: () => {
         this.errorMessage = 'Failed to save the product. Please try again.';
