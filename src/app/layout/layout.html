@@ -1,0 +1,52 @@
+<div class="d-flex min-vh-100 bg-light" *ngIf="currentUser$ | async as user">
+  <!-- Sidebar -->
+  <aside class="bg-white shadow-sm" style="width: 250px; flex-shrink: 0;" id="sidebar">
+    <div class="d-flex flex-column h-100">
+      <div class="p-4 border-bottom d-flex align-items-center gap-2 text-primary fw-bold fs-4 text-decoration-none">
+        <i class="bi bi-box-fill"></i> Mini Project
+      </div>
+      
+      <div class="p-3">
+        <p class="text-muted small fw-bold text-uppercase mb-2 px-3">Navigation</p>
+        <ul class="nav nav-pills flex-column mb-auto gap-1">
+          <li class="nav-item">
+            <a routerLink="/home" routerLinkActive="active bg-primary text-white" class="nav-link text-dark fw-medium rounded d-flex align-items-center gap-2 px-3 py-2">
+              <i class="bi bi-house-door"></i> Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a routerLink="/products" routerLinkActive="active bg-primary text-white" [routerLinkActiveOptions]="{exact: false}" class="nav-link text-dark fw-medium rounded d-flex align-items-center gap-2 px-3 py-2">
+              <i class="bi bi-box-seam"></i> Products
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="mt-auto p-3 border-top">
+        <button (click)="logout()" class="btn btn-light w-100 text-danger text-start fw-medium d-flex align-items-center gap-2 px-3 py-2">
+          <i class="bi bi-box-arrow-right"></i> Logout
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-grow-1 d-flex flex-column overflow-hidden">
+    <!-- Navbar -->
+    <header class="bg-white shadow-sm px-4 py-3 d-flex justify-content-between align-items-center" style="height: 70px;">
+      <h5 class="mb-0 fw-semibold text-dark">Dashboard</h5>
+      <div class="d-flex align-items-center gap-3">
+        <span class="text-muted d-none d-md-inline">Welcome, </span>
+        <div class="d-flex align-items-center gap-2 bg-light rounded-pill px-3 py-1 border">
+          <img [src]="user.image" alt="Profile" class="rounded-circle" width="32" height="32" onerror="this.src='https://ui-avatars.com/api/?name=' + user.firstName + '+' + user.lastName">
+          <span class="fw-medium text-dark">{{ user.firstName }} {{ user.lastName }}</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <div class="p-4 flex-grow-1 overflow-auto">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>
