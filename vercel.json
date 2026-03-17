@@ -1,7 +1,7 @@
 {
   "version": 2,
   "buildCommand": "npx ng build",
-  "outputDirectory": "dist/mini-project-ntt-fikkar",
+  "outputDirectory": "dist/mini-project-ntt-fikkar/browser",
   "rewrites": [
     {
       "source": "/(.*)",
